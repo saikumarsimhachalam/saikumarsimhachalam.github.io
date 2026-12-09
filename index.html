@@ -105,7 +105,7 @@ class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border bor
 <div id="owner-unlock-bar" class="collapsible-panel border-t border-emerald-100 dark:border-slate-800 bg-emerald-50/70 dark:bg-slate-900">
 <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
 <div class="text-xs text-slate-700 dark:text-slate-300">
-Enter owner passcode to unlock editing (<span class="font-mono font-semibold text-emerald-700 dark:text-emerald-400">saikumar2026</span>):
+Enter owner passcode to unlock editing:
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <input
@@ -1143,7 +1143,7 @@ const entered = ownerPasscodeInput ? ownerPasscodeInput.value.trim() : "";
 if (entered === OWNER_PASSCODE) {
 syncOwnerMode(true);
 } else if (ownerUnlockMsg) {
-ownerUnlockMsg.textContent = "Incorrect passcode. Use saikumar2026.";
+ownerUnlockMsg.textContent = "Incorrect passcode.";
 }
 });
 }
