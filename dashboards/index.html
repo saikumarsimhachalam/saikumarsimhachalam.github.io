@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics Reports | Saikumar Simhachalam</title>
+<meta name="description" content="Interactive Power BI-style reports: E-Commerce Sales, SQL + Python analysis, Customer Churn and RFM segmentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="tb-left">
+      <svg class="tb-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="4" height="10" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="2" width="4" height="19" rx="1"/></svg>
+      <span class="tb-ws">Analytics Reports</span>
+      <span class="tb-sep">/</span>
+      <span class="tb-report" id="tb-report" data-testid="text-report-name">Report</span>
+    </div>
+    <div class="tb-right">
+      <span class="tb-meta">Data: 1 Aug – 29 Oct 2026</span>
+      <span class="tb-user" title="Saikumar Simhachalam">SS</span>
+    </div>
+  </header>
+  <div class="actionbar">
+    <button class="ab-btn" id="btn-reset" data-testid="button-reset-filters">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset filters</button>
+    <button class="ab-btn" id="btn-filters" data-testid="button-toggle-filters">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg><span>Filters</span><b class="ab-count" id="filter-count"></b></button>
+    <span class="ab-hint" id="ab-hint">Tip: click any bar or slice to cross-filter</span>
+  </div>
+  <div class="body">
+    <main class="canvas-wrap" id="canvas-wrap">
+      <div class="canvas" id="canvas" data-testid="report-canvas"></div>
+    </main>
+    <aside class="fpane" id="fpane" aria-label="Filters on this page">
+      <div class="fp-head"><span>Filters</span><button id="fp-close" aria-label="Close filters" data-testid="button-close-filters">×</button></div>
+      <div class="fp-sub">Filters on this page</div>
+      <div id="fp-list"></div>
+    </aside>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Report pages"></nav>
+</div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head"><span id="modal-title">SQL</span><button id="modal-close" aria-label="Close" data-testid="button-close-modal">×</button></div>
+    <pre id="modal-body"></pre>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
